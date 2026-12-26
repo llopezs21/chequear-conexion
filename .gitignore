@@ -1,0 +1,19 @@
+# Logs locales (contienen IPs publicas y resultados de pruebas)
+logs/
+*.log
+
+# Variables de entorno o credenciales
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+secrets.*
+
+# Archivos del sistema y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.lnk
+.vscode/
+.idea/
