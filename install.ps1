@@ -108,11 +108,11 @@ Write-Host ""
 Write-Host "[3/5] Instalando archivos de chequearconexion..." -ForegroundColor Yellow
 
 $SourceDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$SrcPs1 = Join-Path $SourceDir "chequearconexion.ps1"
+$SrcPs1 = Join-Path $SourceDir "chequearconexion-core.ps1"
 $SrcCmd = Join-Path $SourceDir "chequearconexion.cmd"
 
 if (-not (Test-Path $SrcPs1) -or -not (Test-Path $SrcCmd)) {
-    Write-Host "ERROR: No se encontraron 'chequearconexion.ps1' y 'chequearconexion.cmd' junto al instalador." -ForegroundColor Red
+    Write-Host "ERROR: No se encontraron 'chequearconexion-core.ps1' y 'chequearconexion.cmd' junto al instalador." -ForegroundColor Red
     exit 1
 }
 
@@ -137,7 +137,13 @@ if (-not (Test-Path $LogsDir)) {
     New-Item -ItemType Directory -Path $LogsDir -Force | Out-Null
 }
 
-Copy-Item -Path $SrcPs1 -Destination (Join-Path $InstallDir "chequearconexion.ps1") -Force
+# Eliminar chequearconexion.ps1 antiguo si existe para evitar que PowerShell lo priorice sobre .cmd
+$legacyPs1 = Join-Path $InstallDir "chequearconexion.ps1"
+if (Test-Path $legacyPs1) {
+    Remove-Item -Path $legacyPs1 -Force -ErrorAction SilentlyContinue
+}
+
+Copy-Item -Path $SrcPs1 -Destination (Join-Path $InstallDir "chequearconexion-core.ps1") -Force
 Copy-Item -Path $SrcCmd -Destination (Join-Path $InstallDir "chequearconexion.cmd") -Force
 
 Write-Host "  [OK] Archivos copiados en: $InstallDir" -ForegroundColor Green

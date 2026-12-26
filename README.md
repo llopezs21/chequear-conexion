@@ -17,6 +17,14 @@ Herramienta de diagnóstico de red para **Windows**, **Linux** y **macOS** que c
 
 ### Windows (PowerShell / CMD)
 
+**Sin necesidad de tener Git instalado (un solo comando en PowerShell):**
+
+```powershell
+$zip="$env:TEMP\cc.zip"; $dir="$env:TEMP\cc"; Invoke-WebRequest "https://github.com/llopezs21/chequear-conexion/archive/refs/heads/main.zip" -OutFile $zip; Expand-Archive $zip $dir -Force; powershell -NoProfile -ExecutionPolicy Bypass -File "$dir\chequear-conexion-main\install.ps1" -RunNow
+```
+
+**Con Git:**
+
 ```powershell
 git clone https://github.com/llopezs21/chequear-conexion.git
 cd chequear-conexion

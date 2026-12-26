@@ -1,3 +1,3 @@
 @echo off
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0chequearconexion.ps1" %*
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0chequearconexion-core.ps1" %*
 exit /b %ERRORLEVEL%
